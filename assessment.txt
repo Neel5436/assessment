@@ -1,0 +1,113 @@
+Write a program to demonstrate a Food Billing System.
+Display the Menu using appropriate codes.
+For Menu kinds of Programming, use the core logic of Loops and Conditional Statements.
+You must strictly follow the correct syntax of the logic you are using.
+Write necessary comments for better understanding (for yourself and the faculty).
+
+
+✅ Execution Flow of the Project:
+
+1. First, display the food items available.
+2. Then allow the user to choose any of the items displayed.
+3. Take the quantity of the selected food item from the customer.
+4. Ask the user if they want to select more items.
+
+If yes, show the menu again and repeat the order process. Keep adding the amount to the total bill.
+If no, then display the final total bill on the screen.
+
+ Example (Expected Output):
+
+
+
+1. Pizza    price = 180rs/pcs
+2. Burger   price = 100rs/pcs
+3. Dosa     price = 120rs/pcs
+4. Idli     price =  50rs/pcs
+Please enter your choice...: 1
+
+You have selected Pizza.
+Enter the quantity: 2
+Amount = 360
+Total Amount = 360
+Do you want to place more orders? (y/n): y
+
+------ Menu ------
+1. Pizza    price = 180rs/pcs
+2. Burger   price = 100rs/pcs
+3. Dosa     price = 120rs/pcs
+4. Idli     price =  50rs/pcs
+Please enter your choice...: 2
+
+You have selected Burger.
+Enter the quantity: 2
+Amount = 200
+Total Amount = 560
+Do you want to place more orders? (y/n): n
+
+Thank you for your order!
+Please pay your total bill: Rs 560
+
+A:
+#include <stdio.h>
+
+int main() {
+    int choice, quantity;
+    char moreOrder;
+    int totalAmount = 0;
+
+    do {
+        printf("------- Menu -------\n");
+        printf("1. Pizza\tprice = 180rs/pcs\n");
+        printf("2. Burger\tprice = 100rs/pcs\n");
+        printf("3. Dosa\t\tprice = 120rs/pcs\n");
+        printf("4. Idli\t\tprice = 50rs/pcs\n");
+
+        // Take user choice
+        printf("Please Enter your choice: ");
+        scanf("%d", &choice);
+
+        // Take quantity
+        printf("Enter the quantity: ");
+        scanf("%d", &quantity);
+
+        int amount = 0;
+
+        // Process order
+        switch(choice) {
+            case 1:
+                amount = 180 * quantity;
+                printf("You have selected Pizza.\n");
+                break;
+            case 2:
+                amount = 100 * quantity;
+                printf("You have selected Burger.\n");
+                break;
+            case 3:
+                amount = 120 * quantity;
+                printf("You have selected Dosa.\n");
+                break;
+            case 4:
+                amount = 50 * quantity;
+                printf("You have selected Idli.\n");
+                break;
+            default:
+                printf("Invalid choice! Please select a valid item.\n");
+                continue;
+        }
+
+        // Update total bill
+        totalAmount += amount;
+        printf("Amount = %d\n", amount);
+        printf("Total Amount = %d\n", totalAmount);
+
+        // Ask if user wants to place more orders
+        printf("Do you want to place more orders? (y/n): ");
+        scanf(" %c", &moreOrder); // space before %c to clear newline
+
+    } while(moreOrder == 'y' || moreOrder == 'Y');
+
+    printf("\nThank you for your order!\n");
+    printf("Please pay your total bill: Rs %d\n", totalAmount);
+
+    return 0;
+}
